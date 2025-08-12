@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  # db:
+  #   image: postgres:15-alpine
+  #   environment:
+  #     POSTGRES_DB: bookdb
+  #     POSTGRES_USER: bookuser
+  #     POSTGRES_PASSWORD: bookpass
+  #   ports:
+  #     - "5433:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    # depends_on:
+    #   - db
+    # environment:
+    # SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+    # SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+    # SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+    # SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    ports:
+      - "8081:8080"
+    restart: unless-stopped
+
+  # rabbitmq:
+  #   image: rabbitmq:3-management
+  #   hostname: toucan.lmq.cloudamqp.com
+  #   ports:
+  #     - "5672:5672" # AMQP protocol
+  #   environment:
+  #     RABBITMQ_DEFAULT_USER: nfqhlkbj
+  #     RABBITMQ_DEFAULT_PASS: i_PHa-2k3K_6ECCMmZbP9YA5UcNQnxXx
+  #   virtual-host: nfqhlkbj
+  #   ssl:
+  #     enabled: true
+
+volumes:
+  pgdata:
